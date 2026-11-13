@@ -5,19 +5,15 @@
     "iban": "TR070001000321850220145002",
     "bankName": "Ziraat Bankası Bucak Şb.",
     "managerName": "Ramazan BURAL",
-    "lastProcessedMonth": "2026-10",
+    "lastProcessedMonth": "2026-11",
     "waTemplate": "Sayın {SAKİN_ADI}, {SITE_ADI} Yönetimi olarak güncel aidat/borç bakiyeniz {BORC} TL'dir. Ödeme için Banka: {BANKA}, IBAN: {IBAN}. Saygılarımızla, Yönetici: {YONETICI}",
     "lastCarryOverYear": "2026",
-    "processedBulkPeriods": [
-      "2026-11_Aidat"
-    ],
-    "bulkPeriodAmounts": {
-      "2026-11_Aidat": 1600
-    },
+    "processedBulkPeriods": [],
+    "bulkPeriodAmounts": {},
     "managerPassword": "874236",
     "recoveryEmail": "ramazanbural@hotmail.com",
     "manualProjectValues": {
-      "SİTE YÖNETİMİ GİDERLERİ": 7500,
+      "SİTE YÖNETİMİ GİDERLERİ": 10000,
       "ASANSÖR GİDERLERİ": 3900,
       "TEMİZLİK GİDERLERİ": 15000,
       "BAHÇE (BAHÇIVANLIK) GİDERLERİ": 4000,
@@ -25,7 +21,9 @@
       "JENERATÖR GİDERLERİ": 4000,
       "ELEKTRİK FATURALARI": 5000,
       "SU FATURALARI": 500
-    }
+    },
+    "waThanksTemplate": "Sayın {SAKİN_ADI}, {DÖNEM} dönemine ait {TUTAR} TL aidat ödemeniz kayıtlarımıza geçmiştir. Site bütçemize sağladığınız zamanında katkı ve duyarlılığınız için teşekkür ederiz. Saygılarımızla, {SITE_ADI} Yönetimi - Yönetici: {YONETICI}",
+    "thankYouTemplate": "Sayın {SAKİN_ADI}, {DONEM} dönemi için {TUTAR} TL tutarındaki aidat/borç ödemenizi gerçekleştirdiğiniz için teşekkür ederiz. {SITE_ADI} Yönetimi - {YONETICI}"
   },
   "apartments": [
     {
@@ -35,7 +33,7 @@
       "ownerName": "OSMAN ACAT",
       "residentName": "DOĞAN SÜNGÜ",
       "phone": "+905347186405",
-      "debt": 1600,
+      "debt": 0,
       "type": "Kiracı",
       "isExempt": false
     },
@@ -123,7 +121,7 @@
       "ownerName": "UMMUHAN UYSAL",
       "residentName": "UMMUHAN UYSAL",
       "phone": "+905050990972",
-      "debt": 1600,
+      "debt": 0,
       "type": "Ev Sahibi",
       "isExempt": false
     },
@@ -211,7 +209,7 @@
       "ownerName": "GÜLSÜM ÇELİKDEMİR",
       "residentName": "GÜLSÜM ÇELİKDEMİR",
       "phone": "+905300759866",
-      "debt": 1600,
+      "debt": 0,
       "type": "Ev Sahibi",
       "isExempt": false
     },
@@ -233,7 +231,7 @@
       "ownerName": "ŞEBNEM COŞKUNER",
       "residentName": "ŞEBNEM COŞKUNER",
       "phone": "+905057943224",
-      "debt": 1600,
+      "debt": 0,
       "type": "Ev Sahibi",
       "isExempt": false
     },
@@ -255,7 +253,7 @@
       "ownerName": "KUDRET DOLU",
       "residentName": "KUDRET DOLU",
       "phone": "+905053504591",
-      "debt": 1600,
+      "debt": 0,
       "type": "Ev Sahibi",
       "isExempt": false
     },
@@ -354,7 +352,7 @@
       "ownerName": "ÖNDER DİKMEN",
       "residentName": "ÖNDER DİKMEN",
       "phone": "+905465435757",
-      "debt": 1600,
+      "debt": 0,
       "type": "Ev Sahibi",
       "isExempt": false
     }
@@ -665,9 +663,144 @@
     "2026-11_apt-C-9": true,
     "2026-12_apt-C-4": true,
     "2026-12_apt-C-9": true,
-    "2026-11_apt-C-5": false
+    "2026-11_apt-C-5": false,
+    "2026-11_apt-C-1": true,
+    "2026-11_apt-A-1": true,
+    "2026-11_apt-B-9": true,
+    "2026-11_apt-A-9": true,
+    "2026-11_apt-C-10": true,
+    "2026-11_apt-B-7": true
   },
   "transactions": [
+    {
+      "id": "tx-1794588563461",
+      "type": "Gider",
+      "category": "ELEKTRİK - SU TESİSAT İŞÇİLİK GİDERLERİ",
+      "amount": 6000,
+      "date": "2026-11-13",
+      "description": "B blok girişindeki tavandan akan suyun kaynağının tespit edilmesi ve tamirat işlemleri",
+      "invoiceDate": "2026-11-13",
+      "invoiceNo": "F13478",
+      "aptId": "",
+      "coveredPeriods": [],
+      "expenseScope": "Ortak Gider"
+    },
+    {
+      "id": "tx-1794588321529",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-11-13",
+      "description": "A1 Doğan Süngü Kasım Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-A-1",
+      "coveredPeriods": [
+        "2026-11_apt-A-1"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1794588248627",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-11-13",
+      "description": "B7 Gülsüm Çelikdemir Kasım Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-B-7",
+      "coveredPeriods": [
+        "2026-11_apt-B-7"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1794152466894",
+      "type": "Gider",
+      "category": "ELEKTRİK - SU TESİSAT MALZEME GİDERLERİ",
+      "amount": 3000,
+      "date": "2026-11-08",
+      "description": "C Blok Merdiven Ledlerinin Bozulan Zamanlayıcı Değişimi + İşçilik Ücreti",
+      "invoiceDate": "2026-11-05",
+      "invoiceNo": "F04216",
+      "aptId": "",
+      "coveredPeriods": [],
+      "expenseScope": "Ortak Gider"
+    },
+    {
+      "id": "tx-1793792543235",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-10-30",
+      "description": "C10 Önder Dikmen Kasım Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-C-10",
+      "coveredPeriods": [
+        "2026-11_apt-C-10"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1793649868128",
+      "type": "Gider",
+      "category": "SU ARITMA SİSTEMİ GİDERLERİ",
+      "amount": 1800,
+      "date": "2026-11-02",
+      "description": "Ekim ayı A-B-C Blok Su arıtma sistemleri kontrolü + Filtre Değişimleri",
+      "invoiceDate": "2026-11-02",
+      "invoiceNo": "0",
+      "aptId": "",
+      "coveredPeriods": [],
+      "expenseScope": "Ortak Gider"
+    },
+    {
+      "id": "tx-1793649760624",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-11-02",
+      "description": "A9 Ummahan Uysal Kasım Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-A-9",
+      "coveredPeriods": [
+        "2026-11_apt-A-9"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1793649647572",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-11-02",
+      "description": "B9 Şebnem Coşkuner Kasım Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-B-9",
+      "coveredPeriods": [
+        "2026-11_apt-B-9"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1793649482648",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-11-02",
+      "description": "C1 Kudret Dolu Kasım Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-C-1",
+      "coveredPeriods": [
+        "2026-11_apt-C-1"
+      ],
+      "expenseScope": ""
+    },
     {
       "id": "tx-1793457365578",
       "type": "Gider",
@@ -724,13 +857,13 @@
       "id": "tx-1793375890582",
       "type": "Gider",
       "category": "ELEKTRİK - SU TESİSAT MALZEME GİDERLERİ",
-      "amount": 1967.8,
+      "amount": 3282,
       "date": "2026-10-30",
-      "description": "Hepsiburada. Bahçe duvarı aydınlatmaları için yedek amber led ampul.  20 Adet",
+      "description": "Hepsiburada. Bahçe duvarı aydınlatmaları için yedek amber led ampul.  20 Adet   29  Ekimde verilen sipariş iptal edildi. 4 kasımda yeniden verildi. 30 adet olarak",
       "invoiceDate": "2026-10-29",
-      "invoiceNo": "F06590",
-      "coveredPeriods": [],
+      "invoiceNo": "F06663",
       "aptId": "",
+      "coveredPeriods": [],
       "expenseScope": "Ortak Gider"
     },
     {
@@ -869,11 +1002,11 @@
       "category": "SİTE YÖNETİMİ GİDERLERİ",
       "amount": 7500,
       "date": "2026-10-15",
-      "description": "Ramazan Bural- Ekim ayı yönetim hizmetleri ücreti",
+      "description": "Ramazan Bural- Ekim ayı Site Yönetim Hizmetleri Ücreti",
       "invoiceDate": "2026-10-15",
       "invoiceNo": "F20505",
-      "coveredPeriods": [],
       "aptId": "",
+      "coveredPeriods": [],
       "expenseScope": "Ortak Gider"
     },
     {
@@ -1324,11 +1457,11 @@
       "category": "SİTE YÖNETİMİ GİDERLERİ",
       "amount": 7500,
       "date": "2026-09-15",
-      "description": "Eylül Ayı Site Yönetim Hizmetleri Ücreti-Ramazan Bural",
+      "description": "Ramazan Bural- Eylül Ayı Site Yönetim Hizmetleri Ücreti",
       "invoiceDate": "2026-09-15",
       "invoiceNo": "F17197",
-      "coveredPeriods": [],
       "aptId": "",
+      "coveredPeriods": [],
       "expenseScope": "Ortak Gider"
     },
     {
@@ -1922,11 +2055,11 @@
       "category": "SİTE YÖNETİMİ GİDERLERİ",
       "amount": 7500,
       "date": "2026-08-24",
-      "description": "Ağustos Ayı Yönetici Ücreti - Ramazan Bural",
+      "description": "Ramazan Bural- Ağustos Ayı Site Yönetim Hizmetleri Ücreti",
       "invoiceDate": "2026-08-24",
       "invoiceNo": "F27229",
-      "coveredPeriods": [],
       "aptId": "",
+      "coveredPeriods": [],
       "expenseScope": "Ortak Gider"
     },
     {
