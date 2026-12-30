@@ -5,29 +5,36 @@
     "iban": "TR070001000321850220145002",
     "bankName": "Ziraat Bankası Bucak Şb.",
     "managerName": "Ramazan BURAL",
-    "lastProcessedMonth": "2026-11",
-    "waTemplate": "Sayın {SAKİN_ADI}, {SITE_ADI} Yönetimi olarak güncel aidat/borç bakiyeniz {BORC} TL'dir. Ödeme için Banka: {BANKA}, IBAN: {IBAN}. Saygılarımızla, {SITE_ADI} Yönetimi",
+    "lastProcessedMonth": "2026-12",
+    "waTemplate": "Sayın {SAKİN_ADI}, {SITE_ADI} Yönetimi olarak güncel aidat/borç bakiyeniz {BORC} TL'dir.  Ödeme için Banka: {BANKA}, IBAN: {IBAN}. Zamanında yapmış olduğunuz düzenli ödemeler için teşekkür ederiz. Saygılarımızla, {SITE_ADI} Yönetimi",
     "lastCarryOverYear": "2026",
     "processedBulkPeriods": [
-      "2026-12_Aidat"
+      "2026-12_Aidat",
+      "2027-01_Aidat"
     ],
     "bulkPeriodAmounts": {
-      "2026-12_Aidat": 1600
+      "2026-12_Aidat": 1600,
+      "2027-01_Aidat": 1600
     },
     "managerPassword": "874236",
     "recoveryEmail": "ramazanbural@hotmail.com",
     "manualProjectValues": {
-      "SİTE YÖNETİMİ GİDERLERİ": 10000,
-      "ASANSÖR GİDERLERİ": 3900,
+      "SİTE YÖNETİMİ GİDERLERİ": 9000,
+      "KIRTASİYE GİDERLERİ": 250,
+      "ASANSÖR GİDERLERİ": 4500,
       "TEMİZLİK GİDERLERİ": 15000,
       "BAHÇE (BAHÇIVANLIK) GİDERLERİ": 4000,
       "SU ARITMA SİSTEMİ GİDERLERİ": 3000,
       "JENERATÖR GİDERLERİ": 4000,
-      "ELEKTRİK FATURALARI": 5000,
-      "SU FATURALARI": 500
+      "ELEKTRİK FATURALARI": 6500,
+      "SU FATURALARI": 500,
+      "DİĞER GİDERLER": 1000
     },
-    "waThanksTemplate": "Sayın {SAKİN_ADI}, {DÖNEM} dönemine ait {TUTAR} TL aidat ödemeniz kayıtlarımıza geçmiştir. Site bütçemize sağladığınız zamanında katkı ve duyarlılığınız için teşekkür ederiz. Saygılarımızla, {SITE_ADI} Yönetimi - Yönetici: {YONETICI}",
-    "thankYouTemplate": "Sayın {SAKİN_ADI}, {DONEM} dönemi için {TUTAR} TL tutarındaki aidat/borç ödemenizi gerçekleştirdiğiniz için teşekkür ederiz. {SITE_ADI} Yönetimi"
+    "waThanksTemplate": "Sayın {SAKİN_ADI}, {DÖNEM} dönemine ait {TUTAR} TL aidat ödemeniz kayıtlarımıza geçmiştir. Site bütçemize sağladığınız zamanında katkı ve duyarlılığınız için teşekkür ederiz. Saygılarımızla, {SITE_ADI} Yönetimi",
+    "thankYouTemplate": "Sayın {SAKİN_ADI}, {DONEM} dönemi için {TUTAR} TL tutarındaki aidat/borç ödemenizi gerçekleştirdiğiniz için teşekkür ederiz. {SITE_ADI} Yönetimi",
+    "closedYears": [
+      "2026"
+    ]
   },
   "apartments": [
     {
@@ -290,7 +297,7 @@
       "ownerName": "Mustafa TUTUMLU",
       "residentName": "Mustafa TUTUMLU",
       "phone": "+905303602416",
-      "debt": 0,
+      "debt": 1600,
       "type": "Ev Sahibi",
       "isExempt": false
     },
@@ -298,8 +305,8 @@
       "id": "apt-C-5",
       "block": "C",
       "doorNo": 5,
-      "ownerName": "Ramazan BURAL",
-      "residentName": "Ramazan BURAL",
+      "ownerName": "Effe COŞKUN BURAL",
+      "residentName": "Effe COŞKUN BURAL",
       "phone": "+905332659793",
       "debt": 0,
       "type": "Ev Sahibi",
@@ -345,7 +352,7 @@
       "ownerName": "Harun AKIN",
       "residentName": "Harun AKIN",
       "phone": "+905415435001",
-      "debt": 0,
+      "debt": 1600,
       "type": "Ev Sahibi",
       "isExempt": false
     },
@@ -693,9 +700,591 @@
     "2026-11_apt-A-5": true,
     "2026-11_apt-B-3": true,
     "2026-11_apt-B-1": true,
-    "2026-11_apt-B-4": true
+    "2026-11_apt-B-4": true,
+    "2026-12_apt-C-1": true,
+    "2026-12_apt-C-10": true,
+    "2026-12_apt-B-9": true,
+    "2026-12_apt-A-3": true,
+    "2026-12_apt-B-6": true,
+    "2026-12_apt-C-6": true,
+    "2026-12_apt-C-7": true,
+    "2026-12_apt-C-2": true,
+    "2026-12_apt-C-8": true,
+    "2026-12_apt-A-10": true,
+    "2026-12_apt-A-8": true,
+    "2026-12_apt-B-8": true,
+    "2026-12_apt-A-7": true,
+    "2026-12_apt-A-2": true,
+    "2026-12_apt-A-1": true,
+    "2026-12_apt-A-6": true,
+    "2027-01_apt-A-1": false,
+    "2026-12_apt-A-9": true,
+    "2027-01_apt-A-9": false,
+    "2027-02_apt-A-9": false,
+    "2027-03_apt-A-9": false,
+    "2027-04_apt-A-9": false,
+    "2027-05_apt-A-9": false,
+    "2027-06_apt-A-9": false,
+    "2027-07_apt-A-9": false,
+    "2027-08_apt-A-9": false,
+    "2027-09_apt-A-9": false,
+    "2027-10_apt-A-9": false,
+    "2027-11_apt-A-9": false,
+    "2027-12_apt-A-9": false,
+    "2027-02_apt-A-1": false,
+    "2027-03_apt-A-1": false,
+    "2027-04_apt-A-1": false,
+    "2027-05_apt-A-1": false,
+    "2027-06_apt-A-1": false,
+    "2027-07_apt-A-1": false,
+    "2027-08_apt-A-1": false,
+    "2027-09_apt-A-1": false,
+    "2027-10_apt-A-1": false,
+    "2027-11_apt-A-1": false,
+    "2027-12_apt-A-1": false,
+    "2026-12_apt-B-2": true,
+    "2026-12_apt-B-10": true,
+    "2026-12_apt-C-3": true,
+    "2026-12_apt-B-7": true,
+    "2026-12_apt-B-1": true,
+    "2026-12_apt-B-4": true,
+    "2026-12_apt-B-5": true,
+    "2026-12_apt-B-3": true,
+    "2026-12_apt-A-5": true,
+    "2026-12_apt-A-4": true
   },
   "transactions": [
+    {
+      "id": "tx-carryover-2027",
+      "type": "Gelir",
+      "category": "Geçen Yıldan Devir",
+      "amount": 82877.87,
+      "date": "2027-01-01",
+      "description": "2026 Yılı Kasa Bakiyesi Devri",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "",
+      "coveredPeriods": [],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1798613761937",
+      "type": "Gider",
+      "category": "ELEKTRİK - SU TESİSAT İŞÇİLİK GİDERLERİ",
+      "amount": 400,
+      "date": "2026-12-30",
+      "description": "Elektrik-İbrahim Yavuz  B Blok kamelya yanındaki sönen yeşil led lambanın değişimi",
+      "invoiceDate": "2026-12-28",
+      "invoiceNo": "F35445",
+      "aptId": "",
+      "coveredPeriods": [],
+      "expenseScope": "Ortak Gider"
+    },
+    {
+      "id": "tx-1798613720569",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-30",
+      "description": "A4 Ali Erdoğmuş Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-A-4",
+      "coveredPeriods": [
+        "2026-12_apt-A-4"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1798613696737",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-30",
+      "description": "A5 Ramazan Erdoğmuş Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-A-5",
+      "coveredPeriods": [
+        "2026-12_apt-A-5"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1798613646336",
+      "type": "Gider",
+      "category": "SU ARITMA SİSTEMİ GİDERLERİ",
+      "amount": 1800,
+      "date": "2026-12-30",
+      "description": "Aralık Ayı Su arıtma filtrelerinin değişimi ve tuz kontrolleri",
+      "invoiceDate": "2026-12-28",
+      "invoiceNo": "F25966",
+      "aptId": "",
+      "coveredPeriods": [],
+      "expenseScope": "Ortak Gider"
+    },
+    {
+      "id": "tx-1798613571464",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-30",
+      "description": "B3 Hüseyin Arslan Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-B-3",
+      "coveredPeriods": [
+        "2026-12_apt-B-3"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1798095185559",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-24",
+      "description": "B5 Ayşe Aksoy Manav Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-B-5",
+      "coveredPeriods": [
+        "2026-12_apt-B-5"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1798095162027",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-24",
+      "description": "B4 Ahmet Demir Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-B-4",
+      "coveredPeriods": [
+        "2026-12_apt-B-4"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1798033788153",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-23",
+      "description": "B1 Muharrem Sönmez Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-B-1",
+      "coveredPeriods": [
+        "2026-12_apt-B-1"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1798031732372",
+      "type": "Gider",
+      "category": "ELEKTRİK FATURALARI",
+      "amount": 805,
+      "date": "2026-12-23",
+      "description": "C Blok Aralık Ayı Elektrik Faturası",
+      "invoiceDate": "2026-12-23",
+      "invoiceNo": "F07907",
+      "aptId": "",
+      "coveredPeriods": [],
+      "expenseScope": "Ortak Gider"
+    },
+    {
+      "id": "tx-1798031708916",
+      "type": "Gider",
+      "category": "ELEKTRİK FATURALARI",
+      "amount": 620,
+      "date": "2026-12-23",
+      "description": "B Blok Aralık Ayı Elektrik Faturası",
+      "invoiceDate": "2026-12-23",
+      "invoiceNo": "F07898",
+      "aptId": "",
+      "coveredPeriods": [],
+      "expenseScope": "Ortak Gider"
+    },
+    {
+      "id": "tx-1798031677892",
+      "type": "Gider",
+      "category": "ELEKTRİK FATURALARI",
+      "amount": 4645,
+      "date": "2026-12-23",
+      "description": "A Blok Aralık Ayı Elektrik Faturası",
+      "invoiceDate": "2026-12-23",
+      "invoiceNo": "F07888",
+      "aptId": "",
+      "coveredPeriods": [],
+      "expenseScope": "Ortak Gider"
+    },
+    {
+      "id": "tx-1798031632792",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-23",
+      "description": "C3 Metin Kaya Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-C-3",
+      "coveredPeriods": [
+        "2026-12_apt-C-3"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1798031614359",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-23",
+      "description": "B7 Gülsüm Çelikdemir Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-B-7",
+      "coveredPeriods": [],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1798031597071",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-23",
+      "description": "B10 Mehmet Bektaş Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-B-10",
+      "coveredPeriods": [
+        "2026-12_apt-B-10"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1798031579660",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-23",
+      "description": "B2 Ahmet Korkmaz Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-B-2",
+      "coveredPeriods": [
+        "2026-12_apt-B-2"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1797859101138",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-17",
+      "description": "A1 Doğan Süngü Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-A-1",
+      "coveredPeriods": [
+        "2026-12_apt-A-1",
+        "2027-01_apt-A-1",
+        "2027-02_apt-A-1",
+        "2027-03_apt-A-1",
+        "2027-04_apt-A-1",
+        "2027-05_apt-A-1",
+        "2027-06_apt-A-1",
+        "2027-07_apt-A-1",
+        "2027-08_apt-A-1",
+        "2027-09_apt-A-1",
+        "2027-10_apt-A-1",
+        "2027-11_apt-A-1",
+        "2027-12_apt-A-1"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1797858055923",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-21",
+      "description": "A6 Mehmet Gökalp Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-A-6",
+      "coveredPeriods": [
+        "2026-12_apt-A-6"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1797512912800",
+      "type": "Gider",
+      "category": "SİTE YÖNETİMİ GİDERLERİ",
+      "amount": 7500,
+      "date": "2026-12-17",
+      "description": "Ramazan Bural- Aralık Ayı Site Yönetim Hizmetleri Ücreti",
+      "invoiceDate": "2026-12-17",
+      "invoiceNo": "F09192",
+      "aptId": "",
+      "coveredPeriods": [],
+      "expenseScope": "Ortak Gider"
+    },
+    {
+      "id": "tx-1797512863576",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-17",
+      "description": "A9 Ummahan Uysal Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-A-9",
+      "coveredPeriods": [
+        "2026-12_apt-A-9",
+        "2027-01_apt-A-9",
+        "2027-02_apt-A-9",
+        "2027-03_apt-A-9",
+        "2027-04_apt-A-9",
+        "2027-05_apt-A-9",
+        "2027-06_apt-A-9",
+        "2027-07_apt-A-9",
+        "2027-08_apt-A-9",
+        "2027-09_apt-A-9",
+        "2027-10_apt-A-9",
+        "2027-11_apt-A-9",
+        "2027-12_apt-A-9"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1797512851960",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-17",
+      "description": "A2 Samet Turhan Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-A-2",
+      "coveredPeriods": [
+        "2026-12_apt-A-2"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1797512835432",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-17",
+      "description": "A7 Hasan Selen Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-A-7",
+      "coveredPeriods": [
+        "2026-12_apt-A-7"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1797335130001",
+      "type": "Gider",
+      "category": "ASANSÖR GİDERLERİ",
+      "amount": 3900,
+      "date": "2026-12-15",
+      "description": "Turkuaz Asansör- Aralık Ayı Asansör Bakımları",
+      "invoiceDate": "2026-12-15",
+      "invoiceNo": "F11430",
+      "aptId": "",
+      "coveredPeriods": [],
+      "expenseScope": "Ortak Gider"
+    },
+    {
+      "id": "tx-1797335086696",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-15",
+      "description": "B8 Fatmagül Altın Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-B-8",
+      "coveredPeriods": [
+        "2026-12_apt-B-8"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1797335066160",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-15",
+      "description": "A8 Ahmet Uzun Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-A-8",
+      "coveredPeriods": [
+        "2026-12_apt-A-8"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1797335042964",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-15",
+      "description": "A10 Hakan Küçükçaylı Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-A-10",
+      "coveredPeriods": [
+        "2026-12_apt-A-10"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1797335009879",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-15",
+      "description": "C8 Seher Ağılgat Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-C-8",
+      "coveredPeriods": [
+        "2026-12_apt-C-8"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1797334990343",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-15",
+      "description": "C2 Mehmet Saraç Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-C-2",
+      "coveredPeriods": [
+        "2026-12_apt-C-2"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1797334969327",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-15",
+      "description": "C7 Hüseyin Dalgar Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-C-7",
+      "coveredPeriods": [
+        "2026-12_apt-C-7"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1797334952635",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-15",
+      "description": "C6 Said Taş Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-C-6",
+      "coveredPeriods": [
+        "2026-12_apt-C-6"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1797334930074",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-15",
+      "description": "B6 Nazlıgül Gülcan Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-B-6",
+      "coveredPeriods": [
+        "2026-12_apt-B-6"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1797334898670",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-10",
+      "description": "A3 Azmi Yılmaz Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-A-3",
+      "coveredPeriods": [
+        "2026-12_apt-A-3"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1796399179271",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-04",
+      "description": "B9 Ahmet Coşkuner Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-B-9",
+      "coveredPeriods": [
+        "2026-12_apt-B-9"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1796399149415",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-04",
+      "description": "C10 Önder Dikmen Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-C-10",
+      "coveredPeriods": [
+        "2026-12_apt-C-10"
+      ],
+      "expenseScope": ""
+    },
+    {
+      "id": "tx-1796399113080",
+      "type": "Gelir",
+      "category": "Aidat",
+      "amount": 1600,
+      "date": "2026-12-04",
+      "description": "C1 Kudret Dolu Aralık Aidatı",
+      "invoiceDate": "",
+      "invoiceNo": "",
+      "aptId": "apt-C-1",
+      "coveredPeriods": [
+        "2026-12_apt-C-1"
+      ],
+      "expenseScope": ""
+    },
     {
       "id": "tx-1795867644374",
       "type": "Gider",
