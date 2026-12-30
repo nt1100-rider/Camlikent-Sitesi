@@ -282,8 +282,8 @@
                 "recoveryEmail": "ramazan.bural@siteyonetim.com",
                 "lastProcessedMonth": "2026-09",
                 "lastCarryOverYear": "2025",
-                "waTemplate": DEFAULT_WA_TEMPLATE,
-                "waThanksTemplate": DEFAULT_WA_THANKS_TEMPLATE,
+                "waTemplate": "",
+                "waThanksTemplate": "",
                 "processedBulkPeriods": [],
                 "bulkPeriodAmounts": {},
                 "manualProjectValues": {}
@@ -345,9 +345,8 @@
         function isExcludedCarryOverFromVault(t, filterPeriod, context = 'general') {
             if (t.type !== 'Gelir' || t.category !== 'Geçen Yıldan Devir') return false;
             const txYear = (t.date || '').substring(0, 4);
+            // 2026 devir kaydı kasaya dahil (muaf), sonraki yılların devir kayıtları kasaya eklenmez
             if (txYear === '2026') return false;
-            if (filterPeriod && filterPeriod === '2026') return false;
-            if (context === 'mizan' && filterPeriod && (t.date || '').startsWith(filterPeriod)) return false;
             return true;
         }
 
@@ -430,7 +429,7 @@
             document.getElementById('infoDueAmount').innerText = '₺' + formatMoney(s.monthlyDueAmount || 0);
 
             const txs = appData.transactions || [];
-            const totalIncome = txs.filter(t => t.type === 'Gelir' && !isExcludedCarryOverFromVault(t, 'ALL')).reduce((sum, t) => sum + parseFloat(t.amount || 0), 0);
+            const totalIncome = txs.filter(t => t.type === 'Gelir' && !isExcludedCarryOverFromVault(t, 'ALL', 'general')).reduce((sum, t) => sum + parseFloat(t.amount || 0), 0);
             const totalExpense = txs.filter(t => t.type === 'Gider').reduce((sum, t) => sum + parseFloat(t.amount || 0), 0);
             const vault = totalIncome - totalExpense;
             const totalDebt = (appData.apartments || []).reduce((sum, a) => sum + parseFloat(a.debt || 0), 0);
