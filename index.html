@@ -3,18 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anadolu Konutları Çamlıkent Sitesi - Site Sakinleri Bilgi Paneli</title>
-    <!-- Tailwind CSS -->
+    <title>Anadolu Konutları Çamlıkent Sitesi - Sakin Bilgilendirme Paneli</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
         body { font-family: 'Inter', sans-serif; }
-        
-        /* GENEL ARKA PLAN GÖRSELİ (%25 SAYDAM) */
         body::before {
             content: "";
             position: fixed;
@@ -22,70 +17,64 @@
             background-image: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1920&q=80');
             background-size: cover;
             background-position: center;
-            opacity: 0.25;
+            opacity: 0.22;
             pointer-events: none;
             z-index: 0;
         }
-
         body > * { position: relative; z-index: 1; }
-
         @media print {
             .no-print { display: none !important; }
-            .print-only { display: block !important; }
             body { background: white !important; font-size: 11pt; color: black !important; }
-            .shadow-sm, .shadow-md, .shadow-lg { box-shadow: none !important; }
-            .border { border-color: #ddd !important; }
             @page { size: landscape; margin: 1cm; }
         }
-        .print-only { display: none; }
     </style>
 </head>
 <body class="bg-slate-100 min-h-screen text-slate-800 flex flex-col">
 
-    <!-- Top Navigation Header -->
+    <!-- Header -->
     <header class="bg-cyan-700 text-white shadow-lg sticky top-0 z-40 no-print border-b border-cyan-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <div class="flex items-center space-x-3">
-                    <div class="bg-cyan-800 p-2 rounded-lg shadow-inner border border-cyan-600">
+                    <div class="bg-cyan-800 p-2 rounded-lg border border-cyan-600">
                         <i class="fa-solid fa-building-user text-xl text-cyan-200"></i>
                     </div>
                     <div>
                         <h1 id="siteHeaderTitle" class="font-bold text-lg leading-tight tracking-wide">Anadolu Konutları Çamlıkent Sitesi</h1>
-                        <p class="text-xs text-cyan-100">Site Sakinleri Şeffaf Bilgi Paneli</p>
+                        <p class="text-xs text-cyan-100">Site Sakinleri Şeffaf Finans & Aidat Paneli</p>
                     </div>
                 </div>
-                <div class="flex items-center space-x-3">
-                    <span class="text-xs bg-cyan-800 px-3 py-1.5 rounded-full border border-cyan-600 flex items-center gap-1.5 shadow-sm">
-                        <i class="fa-solid fa-eye text-cyan-300"></i>
-                        <span>Salt Okunur Mod</span>
+                <div class="flex items-center gap-3">
+                    <span id="dataSourceBadge" class="text-xs bg-cyan-800 px-3 py-1.5 rounded-full border border-cyan-600 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-emerald-300"></i>
+                        <span id="dataSourceText">veriler.json</span>
                     </span>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Main Navigation Tabs -->
+    <!-- Navigation Tabs -->
     <nav class="bg-white/90 backdrop-blur border-b border-slate-200/80 sticky top-16 z-30 no-print shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex space-x-2 overflow-x-auto py-2 whitespace-nowrap" id="navTabs">
+            <div class="flex space-x-1 overflow-x-auto py-2 whitespace-nowrap">
                 <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg text-emerald-700 bg-emerald-50">
                     <i class="fa-solid fa-chart-pie"></i> Özet Ekranı
                 </button>
                 <button onclick="switchTab('dues')" id="tab-dues" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:bg-slate-100">
-                    <i class="fa-solid fa-calendar-check"></i> Aidat Takip Matrisi
+                    <i class="fa-solid fa-calendar-check"></i> Aidat Takibi
                 </button>
                 <button onclick="switchTab('transactions')" id="tab-transactions" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:bg-slate-100">
-                    <i class="fa-solid fa-wallet"></i> Kasa & İşlemler
+                    <i class="fa-solid fa-wallet"></i> Gelir & Gider Kayıtları
                 </button>
-                <button onclick="switchTab('reports')" id="tab-reports" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:bg-slate-100">
-                    <i class="fa-solid fa-scale-balanced"></i> Mizan Raporu
+                <button onclick="switchTab('mizan')" id="tab-mizan" class="tab-btn flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:bg-slate-100">
+                    <i class="fa-solid fa-scale-balanced"></i> Mizan
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- Content Area -->
+    <!-- Main Content -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
         <!-- TAB 1: ÖZET EKRANI -->
@@ -141,45 +130,49 @@
                     <h3 class="font-semibold text-slate-800 mb-4 flex items-center gap-2">
                         <i class="fa-solid fa-chart-line text-emerald-600"></i> Gelir & Gider Dağılımı
                     </h3>
-                    <div class="h-64">
-                        <canvas id="chartIncomeExpense"></canvas>
-                    </div>
+                    <div class="h-64"><canvas id="chartIncomeExpense"></canvas></div>
                 </div>
                 <div class="bg-white/90 backdrop-blur p-5 rounded-2xl shadow-sm border border-slate-200/80">
                     <h3 class="font-semibold text-slate-800 mb-4 flex items-center gap-2">
                         <i class="fa-solid fa-chart-pie text-emerald-600"></i> Blok Bazlı Borç Dağılımı
                     </h3>
-                    <div class="h-64 flex items-center justify-center">
-                        <canvas id="chartBlockDebt"></canvas>
-                    </div>
+                    <div class="h-64 flex items-center justify-center"><canvas id="chartBlockDebt"></canvas></div>
                 </div>
+            </div>
+
+            <div class="bg-white/90 backdrop-blur p-5 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600">
+                <div>
+                    <strong>Yönetici:</strong> <span id="infoManager">-</span> &nbsp;|&nbsp;
+                    <strong>Banka:</strong> <span id="infoBank">-</span> &nbsp;|&nbsp;
+                    <strong>IBAN:</strong> <span id="infoIban">-</span>
+                </div>
+                <div><strong>Aylık Standart Aidat:</strong> <span id="infoDueAmount">₺0,00</span></div>
             </div>
         </section>
 
-        <!-- TAB 2: DUES MATRIX -->
+        <!-- TAB 2: AİDAT TAKİBİ -->
         <section id="sec-dues" class="tab-content space-y-6 hidden">
             <div class="bg-white/90 backdrop-blur p-5 rounded-2xl shadow-sm border border-slate-200/80">
                 <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
                     <div>
                         <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                            <i class="fa-solid fa-calendar-days text-emerald-600"></i> Yıllık Aidat & Borç Takip Matrisi
+                            <i class="fa-solid fa-calendar-days text-emerald-600"></i> Yıllık Aidat Takip Matrisi
                         </h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Tüm dairelerin aylık aidat veya demirbaş ödeme durumlarını şeffaf şekilde görüntüleyin.</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Dairelerin aylık aidat ödeme durumları (Salt okunur bilgilendirme).</p>
                     </div>
-                    
-                    <div class="flex items-center gap-3">
-                        <label class="text-xs font-semibold text-slate-600 mr-1">Yıl:</label>
-                        <select id="matrixYearSelect" onchange="renderDuesMatrix()" class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 bg-white/80">
-                            <!-- Dinamik Yıllar -->
-                        </select>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <input type="text" id="duesSearch" oninput="renderDuesMatrix()" placeholder="Daire veya Sakin Ara..." class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm bg-white/80">
+                        <div>
+                            <label class="text-xs font-semibold text-slate-600 mr-1">Yıl:</label>
+                            <select id="matrixYearSelect" onchange="renderDuesMatrix()" class="border border-slate-300 rounded-xl px-3 py-1.5 text-sm font-semibold bg-white/80"></select>
+                        </div>
                     </div>
                 </div>
-
                 <div class="overflow-x-auto">
                     <table class="w-full text-xs text-left border-collapse min-w-[900px]">
                         <thead>
                             <tr class="bg-slate-100/90 text-slate-700 border-b border-slate-200">
-                                <th class="p-2.5 font-bold sticky left-0 bg-slate-100 z-10 w-64 border-r border-slate-200 whitespace-nowrap">Daire / Sakin</th>
+                                <th class="p-2.5 font-bold sticky left-0 bg-slate-100 z-10 w-64 border-r border-slate-200">Daire / Sakin</th>
                                 <th class="p-2 text-center font-bold">Ocak</th>
                                 <th class="p-2 text-center font-bold">Şub</th>
                                 <th class="p-2 text-center font-bold">Mar</th>
@@ -194,24 +187,22 @@
                                 <th class="p-2 text-center font-bold">Ara</th>
                             </tr>
                         </thead>
-                        <tbody id="duesMatrixBody" class="divide-y divide-slate-200 bg-white/60">
-                            <!-- JS Dynamic Matrix Rows -->
-                        </tbody>
+                        <tbody id="duesMatrixBody" class="divide-y divide-slate-200 bg-white/60"></tbody>
                     </table>
                 </div>
             </div>
         </section>
 
-        <!-- TAB 3: TRANSACTIONS (KASA İŞLEMLERİ) -->
+        <!-- TAB 3: GELİR & GİDER KAYITLARI -->
         <section id="sec-transactions" class="tab-content space-y-6 hidden">
             <div class="bg-white/90 backdrop-blur p-4 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col md:flex-row gap-4 items-center justify-between">
                 <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
-                    <select id="txTypeFilter" onchange="renderTransactions()" class="border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 bg-white/80">
+                    <select id="txTypeFilter" onchange="renderTransactions()" class="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white/80">
                         <option value="ALL">Tüm Hareketler</option>
                         <option value="Gelir">Sadece Gelirler</option>
                         <option value="Gider">Sadece Giderler</option>
                     </select>
-                    <input type="text" id="txSearch" oninput="renderTransactions()" placeholder="Açıklama veya Kategori Ara..." class="border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 bg-white/80">
+                    <input type="text" id="txSearch" oninput="renderTransactions()" placeholder="Açıklama veya Kategori Ara..." class="border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white/80">
                 </div>
             </div>
 
@@ -220,45 +211,42 @@
                     <table class="w-full text-sm text-left">
                         <thead class="bg-slate-50/90 text-slate-500 uppercase text-xs font-semibold">
                             <tr>
-                                <th class="p-4">Kasa Tarihi</th>
+                                <th class="p-4">Tarih</th>
                                 <th class="p-4">Tür</th>
                                 <th class="p-4">Kategori / Fatura Bilgisi</th>
                                 <th class="p-4">Açıklama</th>
                                 <th class="p-4 text-right">Tutar</th>
                             </tr>
                         </thead>
-                        <tbody id="txTableBody" class="divide-y divide-slate-100 text-slate-700 bg-white/50">
-                            <!-- Dynamic Table Rows -->
-                        </tbody>
+                        <tbody id="txTableBody" class="divide-y divide-slate-100 text-slate-700 bg-white/50"></tbody>
                     </table>
                 </div>
             </div>
         </section>
 
-        <!-- TAB 4: MİZAN RAPORU -->
-        <section id="sec-reports" class="tab-content space-y-6 hidden">
+        <!-- TAB 4: MİZAN -->
+        <section id="sec-mizan" class="tab-content space-y-6 hidden">
             <div class="bg-white/90 backdrop-blur p-6 rounded-2xl shadow-sm border border-slate-200/80">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6 no-print">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b pb-4 mb-6 gap-3">
                     <div>
-                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                            <i class="fa-solid fa-scale-balanced text-emerald-600"></i> Şeffaf Mizan Raporu
-                        </h3>
-                        <p class="text-xs text-slate-500 mt-0.5">Yıllık veya aylık bazda gelir, gider ve kasa dengesini inceleyin.</p>
+                        <h2 class="text-xl font-bold text-slate-900">Mizan Raporu</h2>
+                        <p class="text-xs text-slate-500">Tarih: <span id="mizanDate"></span></p>
                     </div>
-                    <div>
-                        <select id="selectedMizanMonth" onchange="renderMizanTable()" class="border border-slate-300 rounded-xl px-4 py-2 text-sm font-semibold bg-white focus:ring-2 focus:ring-emerald-500">
-                            <!-- Dinamik Dönemler -->
-                        </select>
-                    </div>
+                    <button onclick="window.print()" class="no-print bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-print"></i> Yazdır / PDF
+                    </button>
                 </div>
 
-                <div id="mizanTableContainer" class="mt-6"></div>
+                <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl flex items-center justify-between mb-6 no-print">
+                    <label class="font-semibold text-emerald-900 text-sm">Rapor Dönemi:</label>
+                    <select id="selectedMizanMonth" onchange="renderMizanTable()" class="border border-emerald-300 rounded-xl px-4 py-2 text-sm font-semibold bg-white"></select>
+                </div>
+
+                <div id="mizanTableContainer"></div>
             </div>
         </section>
-
     </main>
 
-    <!-- JAVASCRIPT APP LOGIC -->
     <script>
         const EXPENSE_CATEGORIES = [
             "SİTE YÖNETİMİ GİDERLERİ",
@@ -277,21 +265,73 @@
             "DİĞER GİDERLER",
             "HAVALE -EFT MASRAFLARI"
         ];
-
         const INCOME_CATEGORIES = [
             "Geçen Yıldan Devir",
             "Aidat",
             "Demirbaş",
             "Diğer"
         ];
+        const FALLBACK_DATA = {
+            "settings": {
+                "siteName": "Anadolu Konutları Çamlıkent Sitesi",
+                "monthlyDueAmount": 1600,
+                "iban": "",
+                "bankName": "Ziraat Bankası",
+                "managerName": "Ramazan BURAL",
+                "managerPassword": "1234",
+                "recoveryEmail": "ramazan.bural@siteyonetim.com",
+                "lastProcessedMonth": "2026-09",
+                "lastCarryOverYear": "2025",
+                "waTemplate": DEFAULT_WA_TEMPLATE,
+                "waThanksTemplate": DEFAULT_WA_THANKS_TEMPLATE,
+                "processedBulkPeriods": [],
+                "bulkPeriodAmounts": {},
+                "manualProjectValues": {}
+            },
+            "apartments": [
+                { "id": "apt-A-1", "block": "A", "doorNo": 1, "ownerName": "OSMAN ACAT", "residentName": "DOĞAN SÜNGÜ", "phone": "905554362662", "debt": 750, "type": "Kiracı", "isExempt": false },
+                { "id": "apt-A-2", "block": "A", "doorNo": 2, "ownerName": "ALİ RIZA ÖNCEL", "residentName": "SAMET TURHAN", "phone": "905553011258", "debt": 0, "type": "Kiracı", "isExempt": false },
+                { "id": "apt-A-3", "block": "A", "doorNo": 3, "ownerName": "AZMİ YILMAZ", "residentName": "AZMİ YILMAZ", "phone": "905553610367", "debt": 0, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-A-4", "block": "A", "doorNo": 4, "ownerName": "RAMAZAN ERDOĞMUŞ", "residentName": "ALİ ERDOĞMUŞ", "phone": "905556776619", "debt": 750, "type": "Kiracı", "isExempt": false },
+                { "id": "apt-A-5", "block": "A", "doorNo": 5, "ownerName": "RAMAZAN ERDOĞMUŞ", "residentName": "RAMAZAN ERDOĞMUŞ", "phone": "905553679063", "debt": 0, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-A-6", "block": "A", "doorNo": 6, "ownerName": "RAMAZAN ERDOĞMUŞ", "residentName": "MEHMET GÖKALP", "phone": "905559931135", "debt": 0, "type": "Kiracı", "isExempt": false },
+                { "id": "apt-A-7", "block": "A", "doorNo": 7, "ownerName": "HASAN SELEN", "residentName": "HASAN SELEN", "phone": "905559383345", "debt": 750, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-A-8", "block": "A", "doorNo": 8, "ownerName": "AHMET UZUN", "residentName": "AHMET UZUN", "phone": "905552111745", "debt": 0, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-A-9", "block": "A", "doorNo": 9, "ownerName": "UMMUHAN UYSAL", "residentName": "UMMUHAN UYSAL", "phone": "905557611596", "debt": 0, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-A-10", "block": "A", "doorNo": 10, "ownerName": "MELTEM KÜÇÜKÇAYLI", "residentName": "MELTEM KÜÇÜKÇAYLI", "phone": "905552742301", "debt": 750, "type": "Ev Sahibi", "isExempt": false },
+                
+                { "id": "apt-B-1", "block": "B", "doorNo": 1, "ownerName": "SALİH MANAV - VERESELİ", "residentName": "MUHARREM SÖNMEZ", "phone": "905558839611", "debt": 0, "type": "Kiracı", "isExempt": false },
+                { "id": "apt-B-2", "block": "B", "doorNo": 2, "ownerName": "HÜSEYİN ARSLAN", "residentName": "AHMET KORKMAZ", "phone": "905558198401", "debt": 0, "type": "Kiracı", "isExempt": false },
+                { "id": "apt-B-3", "block": "B", "doorNo": 3, "ownerName": "HÜSEYİN ARSLAN", "residentName": "HÜSEYİN ARSLAN", "phone": "905554258895", "debt": 750, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-B-4", "block": "B", "doorNo": 4, "ownerName": "AYŞE AKSOY MANAV", "residentName": "AHMET DEMİR", "phone": "905556542460", "debt": 0, "type": "Kiracı", "isExempt": false },
+                { "id": "apt-B-5", "block": "B", "doorNo": 5, "ownerName": "AYŞE AKSOY MANAV", "residentName": "AYŞE AKSOY MANAV", "phone": "905553405309", "debt": 0, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-B-6", "block": "B", "doorNo": 6, "ownerName": "NAZLIGÜL GÜLCAN", "residentName": "NAZLIGÜL GÜLCAN", "phone": "905552568324", "debt": 750, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-B-7", "block": "B", "doorNo": 7, "ownerName": "GÜLSÜM ÇELİKDEMİR", "residentName": "GÜLSÜM ÇELİKDEMİR", "phone": "905552381775", "debt": 0, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-B-8", "block": "B", "doorNo": 8, "ownerName": "FATMAGÜL ALTIN", "residentName": "FATMAGÜL ALTIN", "phone": "905558161338", "debt": 0, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-B-9", "block": "B", "doorNo": 9, "ownerName": "ŞEBNEM COŞKUNER", "residentName": "ŞEBNEM COŞKUNER", "phone": "905557953524", "debt": 750, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-B-10", "block": "B", "doorNo": 10, "ownerName": "MEHMET BEKTAŞ", "residentName": "MEHMET BEKTAŞ", "phone": "905555689006", "debt": 0, "type": "Ev Sahibi", "isExempt": false },
 
-        let appData = {
-            settings: { siteName: "Anadolu Konutları Çamlıkent Sitesi" },
-            apartments: [],
-            duesPayments: {},
-            transactions: []
+                { "id": "apt-C-1", "block": "C", "doorNo": 1, "ownerName": "KUDRAT DOLU", "residentName": "KUDRAT DOLU", "phone": "905555162368", "debt": 0, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-C-2", "block": "C", "doorNo": 2, "ownerName": "MEHMET SARAÇ", "residentName": "MEHMET SARAÇ", "phone": "905559895615", "debt": 750, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-C-3", "block": "C", "doorNo": 3, "ownerName": "M.METİN KAYA", "residentName": "M.METİN KAYA", "phone": "905551546965", "debt": 0, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-C-4", "block": "C", "doorNo": 4, "ownerName": "MUSTAFA TUTUMLU", "residentName": "MUSTAFA TUTUMLU", "phone": "905553984467", "debt": 0, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-C-5", "block": "C", "doorNo": 5, "ownerName": "EFFE ÇOŞKUN BURAL", "residentName": "RAMAZAN BURAL", "phone": "05555555555", "debt": 0, "type": "Ev Sahibi", "isExempt": true },
+                { "id": "apt-C-6", "block": "C", "doorNo": 6, "ownerName": "SAİT TAŞ", "residentName": "SAİT TAŞ", "phone": "905559351508", "debt": 0, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-C-7", "block": "C", "doorNo": 7, "ownerName": "HÜSEYİN DALGAR", "residentName": "HÜSEYİN DALGAR", "phone": "905559137683", "debt": 0, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-C-8", "block": "C", "doorNo": 8, "ownerName": "HASAN AĞILGAT", "residentName": "HASAN AĞILGAT", "phone": "905557053585", "debt": 750, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-C-9", "block": "C", "doorNo": 9, "ownerName": "HARUN AKIN", "residentName": "HARUN AKIN", "phone": "905556803439", "debt": 0, "type": "Ev Sahibi", "isExempt": false },
+                { "id": "apt-C-10", "block": "C", "doorNo": 10, "ownerName": "ÖNDER DİKMEN", "residentName": "ÖNDER DİKMEN", "phone": "905553254332", "debt": 0, "type": "Ev Sahibi", "isExempt": false }
+            ],
+            "duesPayments": {},
+            "transactions": [
+                { "id": "tx-1", "type": "Gelir", "category": "Aidat", "amount": 15000, "date": "2026-10-01", "description": "Ekim Ayı Toplu Aidat Tahsilatı", "invoiceDate": "", "invoiceNo": "", "aptId": "", "coveredPeriods": [], "expenseScope": "Ortak Gider" },
+                { "id": "tx-2", "type": "Gider", "category": "ELEKTRİK FATURALARI", "amount": 3200, "date": "2026-10-05", "description": "Ortak Alan Elektrik Faturası", "invoiceDate": "2026-10-04", "invoiceNo": "ELK20261005", "aptId": "", "coveredPeriods": [], "expenseScope": "Ortak Gider" },
+                { "id": "tx-3", "type": "Gider", "category": "TEMİZLİK GİDERLERİ", "amount": 4500, "date": "2026-10-10", "description": "Bina Temizlik Hizmeti", "invoiceDate": "2026-10-10", "invoiceNo": "TEM2026098", "aptId": "", "coveredPeriods": [], "expenseScope": "Ortak Gider" },
+                { "id": "tx-4", "type": "Gider", "category": "ASANSÖR GİDERLERİ", "amount": 2800, "date": "2026-10-12", "description": "A, B, C Blok Periyodik Bakım", "invoiceDate": "2026-10-11", "invoiceNo": "ASV44102", "aptId": "", "coveredPeriods": [], "expenseScope": "Ortak Gider" }
+            ]
         };
 
+        let appData = JSON.parse(JSON.stringify(FALLBACK_DATA));
         let chartIncExp = null;
         let chartBlock = null;
 
@@ -300,64 +340,101 @@
             return num.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            loadDataFromJson();
-        });
+        // Tekil doğruluk kaynağı: "Geçen Yıldan Devir" kayıtları yalnızca seçili mizan yılının kendi satırında
+        // sayılır; genel kasa/özet toplamında çift sayımı önlemek için 2026 ilk devri hariç tutulur.
+        function isExcludedCarryOverFromVault(t, filterPeriod, context = 'general') {
+            if (t.type !== 'Gelir' || t.category !== 'Geçen Yıldan Devir') return false;
+            const txYear = (t.date || '').substring(0, 4);
+            if (txYear === '2026') return false;
+            if (filterPeriod && filterPeriod === '2026') return false;
+            if (context === 'mizan' && filterPeriod && (t.date || '').startsWith(filterPeriod)) return false;
+            return true;
+        }
 
-        async function loadDataFromJson() {
+        function normalizeData(raw) {
+            const merged = JSON.parse(JSON.stringify(FALLBACK_DATA));
+            if (!raw || typeof raw !== 'object') return merged;
+            merged.settings = Object.assign(merged.settings, raw.settings || {});
+            if (Array.isArray(raw.apartments)) merged.apartments = raw.apartments;
+            if (raw.duesPayments && typeof raw.duesPayments === 'object') merged.duesPayments = raw.duesPayments;
+
+            // Aynı id'ye sahip mükerrer kayıt varsa tekilleştir
+            const seenIds = new Set();
+            const rawTxs = Array.isArray(raw.transactions) ? raw.transactions : [];
+            merged.transactions = rawTxs.filter(tx => {
+                if (!tx || !tx.id) return true;
+                if (seenIds.has(tx.id)) return false;
+                seenIds.add(tx.id);
+                return true;
+            });
+            return merged;
+        }
+
+        async function loadResidentData() {
+            let loadedFromJson = false;
             try {
-                const response = await fetch('veriler.json');
-                if (!response.ok) throw new Error('veriler.json yüklenemedi');
-                appData = await response.json();
-                
-                populateYearSelectors();
-                populateMizanSelectors();
-                updateUI();
-            } catch (error) {
-                console.error("Veri yükleme hatası:", error);
-                document.body.innerHTML += `<div class="p-8 text-center text-rose-600 font-bold">"veriler.json" dosyası bulunamadı veya okunamadı. Lütfen GitHub deposuna veriler.json dosyasını yüklediğinizden emin olun.</div>`;
-            }
-        }
+                const res = await fetch('./veriler.json?t=' + Date.now(), { cache: 'no-store' });
+                if (res.ok) {
+                    const json = await res.json();
+                    appData = normalizeData(json);
+                    loadedFromJson = true;
+                }
+            } catch (_) {}
 
-        function populateYearSelectors() {
-            const matrixSelect = document.getElementById('matrixYearSelect');
-            const currentYear = new Date().getFullYear();
-            let optionsHtml = '';
-            for (let y = 2025; y <= 2050; y++) {
-                const selected = y === currentYear ? 'selected' : '';
-                optionsHtml += `<option value="${y}" ${selected}>${y}</option>`;
-            }
-            if (matrixSelect) matrixSelect.innerHTML = optionsHtml;
-        }
-
-        function populateMizanSelectors() {
-            const selectEl = document.getElementById('selectedMizanMonth');
-            if (!selectEl) return;
-            
-            let periodOptions = '<option value="ALL">Tüm Zamanlar (Genel Mizan)</option>';
-            const currY = new Date().getFullYear();
-            
-            for (let y = 2025; y <= 2050; y++) {
-                const selYear = (y === currY) ? 'selected' : '';
-                periodOptions += `<option value="${y}" ${selYear}>${y} Yılı (Genel)</option>`;
-                for (let m = 1; m <= 12; m++) {
-                    const monthStr = String(m).padStart(2, '0');
-                    periodOptions += `<option value="${y}-${monthStr}">${y} - ${monthStr}. Ay</option>`;
+            if (!loadedFromJson) {
+                const localRaw = localStorage.getItem('camlikent_yonetim_sistemi_v1');
+                if (localRaw) {
+                    try {
+                        appData = normalizeData(JSON.parse(localRaw));
+                        document.getElementById('dataSourceText').innerText = 'Yerel Önbellek';
+                    } catch (_) {}
+                } else {
+                    document.getElementById('dataSourceText').innerText = 'Varsayılan Veri';
                 }
             }
-            selectEl.innerHTML = periodOptions;
+
+            populateSelectors();
+            updateUI();
+        }
+
+        function populateSelectors() {
+            const matrixSelect = document.getElementById('matrixYearSelect');
+            const mizanSelect = document.getElementById('selectedMizanMonth');
+            const currentYear = new Date().getFullYear();
+
+            let yearOpts = '';
+            for (let y = 2025; y <= 2050; y++) {
+                yearOpts += `<option value="${y}" ${y === currentYear ? 'selected' : ''}>${y}</option>`;
+            }
+            matrixSelect.innerHTML = yearOpts;
+
+            let mizanOpts = '<option value="ALL">Tüm Zamanlar (Genel Mizan)</option>';
+            for (let y = 2025; y <= 2050; y++) {
+                const sel = y === currentYear ? 'selected' : '';
+                mizanOpts += `<option value="${y}" ${sel}>${y} Yılı (Genel)</option>`;
+                for (let m = 1; m <= 12; m++) {
+                    const ms = String(m).padStart(2, '0');
+                    mizanOpts += `<option value="${y}-${ms}">${y} - ${ms}. Ay</option>`;
+                }
+            }
+            mizanSelect.innerHTML = mizanOpts;
+            document.getElementById('mizanDate').innerText = new Date().toLocaleDateString('tr-TR');
         }
 
         function updateUI() {
-            if (appData.settings && appData.settings.siteName) {
-                document.getElementById('siteHeaderTitle').innerText = appData.settings.siteName;
-            }
+            const s = appData.settings || {};
+            document.getElementById('siteHeaderTitle').innerText = s.siteName || 'Anadolu Konutları Çamlıkent Sitesi';
+            document.getElementById('infoManager').innerText = s.managerName || '-';
+            document.getElementById('infoBank').innerText = s.bankName || '-';
+            document.getElementById('infoIban').innerText = s.iban || '-';
+            document.getElementById('infoDueAmount').innerText = '₺' + formatMoney(s.monthlyDueAmount || 0);
 
-            const totalIncome = (appData.transactions || []).filter(t => t.type === 'Gelir').reduce((sum, t) => sum + parseFloat(t.amount), 0);
-            const totalExpense = (appData.transactions || []).filter(t => t.type === 'Gider').reduce((sum, t) => sum + parseFloat(t.amount), 0);
+            const txs = appData.transactions || [];
+            const totalIncome = txs.filter(t => t.type === 'Gelir' && !isExcludedCarryOverFromVault(t, 'ALL')).reduce((sum, t) => sum + parseFloat(t.amount || 0), 0);
+            const totalExpense = txs.filter(t => t.type === 'Gider').reduce((sum, t) => sum + parseFloat(t.amount || 0), 0);
             const vault = totalIncome - totalExpense;
-            const totalDebt = (appData.apartments || []).reduce((sum, a) => sum + parseFloat(a.debt), 0);
-            const debtorsCount = (appData.apartments || []).filter(a => a.debt > 0).length;
+            const totalDebt = (appData.apartments || []).reduce((sum, a) => sum + parseFloat(a.debt || 0), 0);
+            const debtorsCount = (appData.apartments || []).filter(a => parseFloat(a.debt || 0) > 0).length;
 
             document.getElementById('statVault').innerText = `₺${formatMoney(vault)}`;
             document.getElementById('statTotalIncome').innerText = `₺${formatMoney(totalIncome)}`;
@@ -377,7 +454,6 @@
                 btn.classList.remove('text-emerald-700', 'bg-emerald-50');
                 btn.classList.add('text-slate-600');
             });
-
             document.getElementById(`sec-${tabId}`).classList.remove('hidden');
             const activeBtn = document.getElementById(`tab-${tabId}`);
             if (activeBtn) {
@@ -396,24 +472,15 @@
                     datasets: [{
                         data: [income, expense, income - expense],
                         backgroundColor: ['#0d9488', '#e11d48', '#3b82f6'],
-                        borderRadius: 10,
-                        borderSkipped: false
+                        borderRadius: 10
                     }]
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        y: { grid: { color: 'rgba(0, 0, 0, 0.04)' }, ticks: { font: { family: 'Inter', size: 11 } } },
-                        x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 12, weight: '600' } } }
-                    }
-                }
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
             });
 
-            const blockDebts = { 'A': 0, 'B': 0, 'C': 0 };
+            const blockDebts = { A: 0, B: 0, C: 0 };
             (appData.apartments || []).forEach(a => {
-                if (blockDebts[a.block] !== undefined) blockDebts[a.block] += parseFloat(a.debt);
+                if (blockDebts[a.block] !== undefined) blockDebts[a.block] += parseFloat(a.debt || 0);
             });
 
             const ctx2 = document.getElementById('chartBlockDebt').getContext('2d');
@@ -423,198 +490,113 @@
                 data: {
                     labels: ['A Blok Borç', 'B Blok Borç', 'C Blok Borç'],
                     datasets: [{
-                        data: [blockDebts['A'], blockDebts['B'], blockDebts['C']],
+                        data: [blockDebts.A, blockDebts.B, blockDebts.C],
                         backgroundColor: ['#8b5cf6', '#f59e0b', '#06b6d4'],
                         borderWidth: 2,
                         borderColor: '#ffffff'
                     }]
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { position: 'bottom', labels: { font: { family: 'Inter', size: 11 }, boxWidth: 12 } } }
-                }
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
             });
         }
 
         function renderDuesMatrix() {
             const body = document.getElementById('duesMatrixBody');
-            if (!body) return;
-            const yearSelect = document.getElementById('matrixYearSelect');
-            const year = yearSelect ? yearSelect.value : new Date().getFullYear();
-            const months = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'];
+            const year = document.getElementById('matrixYearSelect').value || new Date().getFullYear();
+            const q = (document.getElementById('duesSearch').value || '').toLowerCase();
+            const months = ['01','02','03','04','05','06','07','08','09','10','11','12'];
+            const processed = (appData.settings && appData.settings.processedBulkPeriods) || [];
 
-            body.innerHTML = (appData.apartments || []).map(apt => {
-                const monthCells = months.map(m => {
+            const list = (appData.apartments || []).filter(apt => {
+                const label = `${apt.block}-${apt.doorNo} ${apt.residentName || ''} ${apt.ownerName || ''}`.toLowerCase();
+                return label.includes(q);
+            });
+
+            body.innerHTML = list.map(apt => {
+                const cells = months.map(m => {
                     const key = `${year}-${m}_${apt.id}`;
-                    const isPaid = (appData.duesPayments || {})[key] === true;
-                    const hasDemirbasBulk = (appData.settings.processedBulkPeriods || []).some(p => p.startsWith(`${year}-${m}_Demirbaş`) || p.startsWith(`${year}-${m}_Diğer`));
-
-                    if (apt.isExempt) {
-                        if (hasDemirbasBulk) {
-                            return `<td class="p-1 text-center"><span class="block w-full py-1.5 rounded-lg text-[10px] font-bold ${isPaid ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-amber-50 text-amber-700 border border-amber-200'}">${isPaid ? 'Ödendi' : 'Demirbaş'}</span></td>`;
-                        }
+                    const isPaid = appData.duesPayments && appData.duesPayments[key] === true;
+                    const hasDemirbas = processed.some(p => p.startsWith(`${year}-${m}_Demirbaş`) || p.startsWith(`${year}-${m}_Diğer`));
+                    if (apt.isExempt && !hasDemirbas) {
                         return `<td class="p-1 text-center"><span class="block w-full py-1.5 rounded-lg text-[10px] font-bold bg-purple-100 text-purple-700 border border-purple-200">Muaf</span></td>`;
                     }
-
                     return `<td class="p-1 text-center"><span class="block w-full py-1.5 rounded-lg text-[10px] font-bold ${isPaid ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-rose-50 text-rose-600 border border-rose-200'}">${isPaid ? 'Ödendi' : 'Ödenmedi'}</span></td>`;
                 }).join('');
-
-                return `
-                    <tr class="hover:bg-slate-50/80">
-                        <td class="p-2.5 font-bold text-slate-800 sticky left-0 bg-white/90 border-r border-slate-200 whitespace-nowrap flex items-center justify-between">
-                            <span>${apt.block}-${apt.doorNo} (${apt.residentName || apt.ownerName})</span>
-                            ${apt.isExempt ? '<span class="text-[9px] bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded font-bold ml-1">Muaf</span>' : ''}
-                        </td>
-                        ${monthCells}
-                    </tr>
-                `;
+                return `<tr class="hover:bg-slate-50/80"><td class="p-2.5 font-bold text-slate-800 sticky left-0 bg-white/90 border-r border-slate-200 whitespace-nowrap">${apt.block}-${apt.doorNo} (${apt.residentName || apt.ownerName})</td>${cells}</tr>`;
             }).join('');
         }
 
         function renderTransactions() {
             const tbody = document.getElementById('txTableBody');
-            if (!tbody) return;
             const typeFilter = document.getElementById('txTypeFilter').value;
-            const search = document.getElementById('txSearch').value.toLowerCase();
+            const search = (document.getElementById('txSearch').value || '').toLowerCase();
 
             const filtered = (appData.transactions || []).filter(t => {
                 const matchType = typeFilter === 'ALL' || t.type === typeFilter;
-                const matchSearch = t.category.toLowerCase().includes(search) || (t.description || '').toLowerCase().includes(search) || (t.invoiceNo || '').toLowerCase().includes(search);
+                const matchSearch = (t.category || '').toLowerCase().includes(search) || (t.description || '').toLowerCase().includes(search) || (t.invoiceNo || '').toLowerCase().includes(search);
                 return matchType && matchSearch;
             });
 
-            tbody.innerHTML = filtered.map(t => {
-                let invoiceBadge = '';
-                if (t.type === 'Gider' && t.invoiceNo) {
-                    const scopeBadge = t.expenseScope === 'Demirbaş' ? '<span class="bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded text-[10px] font-bold ml-1">Demirbaş Gideri</span>' : '<span class="bg-cyan-100 text-cyan-800 px-1.5 py-0.5 rounded text-[10px] font-bold ml-1">Ortak Gider</span>';
-                    invoiceBadge = `<div class="text-[11px] text-rose-600 font-semibold mt-0.5 flex items-center gap-1"><i class="fa-solid fa-file-invoice"></i> Fatura No: ${t.invoiceNo} (${t.invoiceDate}) ${scopeBadge}</div>`;
-                }
-
-                return `
+            tbody.innerHTML = filtered.map(t => `
                 <tr class="hover:bg-slate-50/80">
-                    <td class="p-4 font-medium text-slate-600">${t.date}</td>
-                    <td class="p-4">
-                        <span class="${t.type === 'Gelir' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} text-xs font-bold px-2.5 py-1 rounded-full">
-                            ${t.type}
-                        </span>
-                    </td>
-                    <td class="p-4 font-semibold text-slate-800">
-                        ${t.category}
-                        ${invoiceBadge}
-                    </td>
+                    <td class="p-4 font-medium text-slate-600">${t.date || '-'}</td>
+                    <td class="p-4"><span class="${t.type === 'Gelir' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} text-xs font-bold px-2.5 py-1 rounded-full">${t.type}</span></td>
+                    <td class="p-4 font-semibold text-slate-800">${t.category} ${t.invoiceNo ? `<div class="text-[11px] text-rose-600 mt-0.5">Fatura No: ${t.invoiceNo}</div>` : ''}</td>
                     <td class="p-4 text-slate-500">${t.description || '-'}</td>
-                    <td class="p-4 text-right font-bold ${t.type === 'Gelir' ? 'text-emerald-600' : 'text-rose-600'}">
-                        ${t.type === 'Gelir' ? '+' : '-'}₺${formatMoney(t.amount)}
-                    </td>
+                    <td class="p-4 text-right font-bold ${t.type === 'Gelir' ? 'text-emerald-600' : 'text-rose-600'}">${t.type === 'Gelir' ? '+' : '-'}₺${formatMoney(t.amount)}</td>
                 </tr>
-                `;
-            }).join('');
+            `).join('');
         }
 
         function renderMizanTable() {
-            const selectEl = document.getElementById('selectedMizanMonth');
-            const container = document.getElementById('mizanTableContainer');
-            if (!container) return;
+            const filterPeriod = document.getElementById('selectedMizanMonth').value || 'ALL';
+            const filteredTxs = (appData.transactions || []).filter(t => filterPeriod === 'ALL' || (t.date || '').startsWith(filterPeriod));
 
-            const filterPeriod = selectEl ? selectEl.value : 'ALL';
-            
-            const filteredTxs = (appData.transactions || []).filter(t => {
-                if (filterPeriod === 'ALL') return true;
-                return t.date.startsWith(filterPeriod);
-            });
-
-            const totalIncome = filteredTxs.filter(t => t.type === 'Gelir').reduce((s, t) => s + parseFloat(t.amount), 0);
-            const totalExpense = filteredTxs.filter(t => t.type === 'Gider').reduce((s, t) => s + parseFloat(t.amount), 0);
+            const totalIncome = filteredTxs.filter(t => t.type === 'Gelir' && !isExcludedCarryOverFromVault(t, filterPeriod, 'mizan')).reduce((s, t) => s + parseFloat(t.amount || 0), 0);
+            const totalExpense = filteredTxs.filter(t => t.type === 'Gider').reduce((s, t) => s + parseFloat(t.amount || 0), 0);
             const vault = totalIncome - totalExpense;
 
             const expTotals = {};
             EXPENSE_CATEGORIES.forEach(c => expTotals[c] = 0);
-            filteredTxs.filter(t => t.type === 'Gider').forEach(t => {
-                expTotals[t.category] = (expTotals[t.category] || 0) + parseFloat(t.amount);
-            });
+            filteredTxs.filter(t => t.type === 'Gider').forEach(t => { expTotals[t.category] = (expTotals[t.category] || 0) + parseFloat(t.amount || 0); });
 
             const incTotals = {};
             INCOME_CATEGORIES.forEach(c => incTotals[c] = 0);
-            filteredTxs.filter(t => t.type === 'Gelir').forEach(t => {
-                incTotals[t.category] = (incTotals[t.category] || 0) + parseFloat(t.amount);
-            });
+            filteredTxs.filter(t => t.type === 'Gelir').forEach(t => { incTotals[t.category] = (incTotals[t.category] || 0) + parseFloat(t.amount || 0); });
 
-            container.innerHTML = `
-                <div class="space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 border-2 border-slate-800 p-4 rounded-xl items-start bg-white/80">
-                        <div class="border-b md:border-b-0 md:border-r border-slate-300 pb-4 md:pb-0 md:pr-4 flex flex-col justify-between h-full">
-                            <div>
-                                <h4 class="font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-3 text-center uppercase">GİDERLER & KASA / BANKA DURUMU (AKTİF)</h4>
-                                <table class="w-full text-xs">
-                                    <thead>
-                                        <tr class="bg-slate-100 text-slate-700">
-                                            <th class="p-1.5 text-left border">Gider Kalemi</th>
-                                            <th class="p-1.5 text-right border">Tutar (₺)</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        ${EXPENSE_CATEGORIES.map(c => `
-                                            <tr>
-                                                <td class="p-1.5 border font-medium">${c}</td>
-                                                <td class="p-1.5 border text-right font-semibold">₺${formatMoney(expTotals[c])}</td>
-                                            </tr>
-                                        `).join('')}
-                                        <tr><td colspan="2" class="py-2"></td></tr>
-                                        <tr class="bg-emerald-50 text-emerald-900 font-bold">
-                                            <td class="p-2 border">MEVCUT KASA / BANKA DURUMU</td>
-                                            <td class="p-2 border text-right">₺${formatMoney(vault)}</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="mt-4">
-                                <table class="w-full text-xs">
-                                    <tfoot>
-                                        <tr class="bg-slate-900 text-white font-bold text-sm">
-                                            <td class="p-2.5 border-0">GENEL TOPLAM:</td>
-                                            <td class="p-2.5 text-right border-0">₺${formatMoney(totalExpense + vault)}</td>
-                                        </tr>
-                                    </tfoot>
-                                </table>
-                            </div>
+            document.getElementById('mizanTableContainer').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 border-2 border-slate-800 p-4 rounded-xl bg-white/80">
+                    <div class="border-b md:border-b-0 md:border-r border-slate-300 pb-4 md:pb-0 md:pr-4 flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-3 text-center uppercase">GİDERLER & KASA / BANKA DURUMU (AKTİF)</h4>
+                            <table class="w-full text-xs">
+                                <thead><tr class="bg-slate-100"><th class="p-1.5 text-left border">Gider Kalemi</th><th class="p-1.5 text-right border">Tutar (₺)</th></tr></thead>
+                                <tbody>
+                                    ${EXPENSE_CATEGORIES.map(c => `<tr><td class="p-1.5 border">${c}</td><td class="p-1.5 border text-right font-semibold">₺${formatMoney(expTotals[c])}</td></tr>`).join('')}
+                                    <tr><td colspan="2" class="py-2"></td></tr>
+                                    <tr class="bg-emerald-50 text-emerald-900 font-bold"><td class="p-2 border">MEVCUT KASA / BANKA DURUMU</td><td class="p-2 border text-right">₺${formatMoney(vault)}</td></tr>
+                                </tbody>
+                            </table>
                         </div>
-
-                        <div class="pl-0 md:pl-2 flex flex-col justify-between h-full">
-                            <div>
-                                <h4 class="font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-3 text-center uppercase">GELİRLER (PASİF)</h4>
-                                <table class="w-full text-xs">
-                                    <thead>
-                                        <tr class="bg-slate-100 text-slate-700">
-                                            <th class="p-1.5 border">Gelir Kalemi</th>
-                                            <th class="p-1.5 border text-right">Tutar (₺)</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        ${INCOME_CATEGORIES.map(c => `
-                                            <tr>
-                                                <td class="p-1.5 border font-medium">${c}</td>
-                                                <td class="p-1.5 border text-right font-semibold">₺${formatMoney(incTotals[c])}</td>
-                                            </tr>
-                                        `).join('')}
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="mt-4">
-                                <table class="w-full text-xs">
-                                    <tfoot>
-                                        <tr class="bg-slate-900 text-white font-bold text-sm">
-                                            <td class="p-2.5 border-0">GENEL TOPLAM:</td>
-                                            <td class="p-2.5 text-right border-0">₺${formatMoney(totalIncome)}</td>
-                                        </tr>
-                                    </tfoot>
-                                </table>
-                            </div>
+                        <table class="w-full text-xs mt-4"><tfoot><tr class="bg-slate-900 text-white font-bold text-sm"><td class="p-2.5">GENEL TOPLAM:</td><td class="p-2.5 text-right">₺${formatMoney(totalExpense + vault)}</td></tr></tfoot></table>
+                    </div>
+                    <div class="flex flex-col justify-between">
+                        <div>
+                            <h4 class="font-bold text-slate-900 border-b-2 border-slate-800 pb-2 mb-3 text-center uppercase">GELİRLER (PASİF)</h4>
+                            <table class="w-full text-xs">
+                                <thead><tr class="bg-slate-100"><th class="p-1.5 text-left border">Gelir Kalemi</th><th class="p-1.5 text-right border">Tutar (₺)</th></tr></thead>
+                                <tbody>
+                                    ${INCOME_CATEGORIES.map(c => `<tr><td class="p-1.5 border">${c}</td><td class="p-1.5 border text-right font-semibold">₺${formatMoney(incTotals[c])}</td></tr>`).join('')}
+                                </tbody>
+                            </table>
                         </div>
+                        <table class="w-full text-xs mt-4"><tfoot><tr class="bg-slate-900 text-white font-bold text-sm"><td class="p-2.5">GENEL TOPLAM:</td><td class="p-2.5 text-right">₺${formatMoney(totalIncome)}</td></tr></tfoot></table>
                     </div>
                 </div>
             `;
         }
+
+        window.addEventListener('DOMContentLoaded', loadResidentData);
     </script>
 </body>
 </html>
