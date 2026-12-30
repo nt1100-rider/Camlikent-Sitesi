@@ -551,9 +551,46 @@
             const filterPeriod = document.getElementById('selectedMizanMonth').value || 'ALL';
             const filteredTxs = (appData.transactions || []).filter(t => filterPeriod === 'ALL' || (t.date || '').startsWith(filterPeriod));
 
-            const totalIncome = filteredTxs.filter(t => t.type === 'Gelir' && !isExcludedCarryOverFromVault(t, filterPeriod, 'mizan')).reduce((s, t) => s + parseFloat(t.amount || 0), 0);
+            const totalIncome = filteredTxs.filter(t => t.type === 'Gelir').reduce((s, t) => s + parseFloat(t.amount || 0), 0);
             const totalExpense = filteredTxs.filter(t => t.type === 'Gider').reduce((s, t) => s + parseFloat(t.amount || 0), 0);
-            const vault = totalIncome - totalExpense;
+
+            // Seçilen yıl için (ör. 2027) bir önceki yıldan gelen kasa mevcudu / devir tutarını hesapla
+            let carryOverVault = 0;
+            if (filterPeriod !== 'ALL') {
+                const yearMatch = filterPeriod.match(/^(\d{4})/);
+                if (yearMatch) {
+                    const selYear = parseInt(yearMatch[1], 10);
+                    const prevYearStr = String(selYear - 1);
+                    const isMonthFilter = /^\d{4}-\d{2}$/.test(filterPeriod);
+
+                    if (!isMonthFilter) {
+                        // Yıllık (Genel) mizan: seçilen yılın "Geçen Yıldan Devir" gelirleri veya bir önceki yılın net kasa bakiyesi
+                        const prevYearTxs = (appData.transactions || []).filter(t => (t.date || '').startsWith(prevYearStr));
+                        const prevIncome = prevYearTxs.filter(t => t.type === 'Gelir' && !(prevYearStr !== '2026' && t.category === 'Geçen Yıldan Devir')).reduce((s, t) => s + parseFloat(t.amount || 0), 0);
+                        const prevExpense = prevYearTxs.filter(t => t.type === 'Gider').reduce((s, t) => s + parseFloat(t.amount || 0), 0);
+                        const prevNet = prevIncome - prevExpense;
+
+                        const selYearCarryIn = filteredTxs
+                            .filter(t => t.type === 'Gelir' && t.category === 'Geçen Yıldan Devir')
+                            .reduce((s, t) => s + parseFloat(t.amount || 0), 0);
+
+                        carryOverVault = selYearCarryIn > 0 ? selYearCarryIn : Math.max(0, prevNet);
+                    } else {
+                        // Aylık mizan: seçili aydan önceki tüm işlemlerin net kasa bakiyesi
+                        const priorTxs = (appData.transactions || []).filter(t => (t.date || '') < filterPeriod + '-01');
+                        const priorIncome = priorTxs.filter(t => t.type === 'Gelir' && !isExcludedCarryOverFromVault(t, 'ALL', 'general')).reduce((s, t) => s + parseFloat(t.amount || 0), 0);
+                        const priorExpense = priorTxs.filter(t => t.type === 'Gider').reduce((s, t) => s + parseFloat(t.amount || 0), 0);
+                        carryOverVault = priorIncome - priorExpense;
+                    }
+                }
+            } else {
+                const allTxs = appData.transactions || [];
+                const allInc = allTxs.filter(t => t.type === 'Gelir' && !isExcludedCarryOverFromVault(t, 'ALL', 'general')).reduce((s, t) => s + parseFloat(t.amount || 0), 0);
+                const allExp = allTxs.filter(t => t.type === 'Gider').reduce((s, t) => s + parseFloat(t.amount || 0), 0);
+                carryOverVault = allInc - allExp;
+            }
+
+            const vault = filterPeriod === 'ALL' ? carryOverVault : (carryOverVault + (totalIncome - totalExpense));
 
             const expTotals = {};
             EXPENSE_CATEGORIES.forEach(c => expTotals[c] = 0);
